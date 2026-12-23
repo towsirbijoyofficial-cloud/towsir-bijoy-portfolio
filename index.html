@@ -331,13 +331,19 @@ section{scroll-margin-top:92px}
 .label svg{animation:spinSlow 11s linear infinite}
 .asterisk{animation:spinSlow 15s linear infinite}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
-.menu-overlay.open .menu-panel a{animation:menuLink .55s var(--ease) both}
-.menu-overlay.open .menu-panel a:nth-child(1){animation-delay:.05s}
-.menu-overlay.open .menu-panel a:nth-child(2){animation-delay:.11s}
-.menu-overlay.open .menu-panel a:nth-child(3){animation-delay:.17s}
-.menu-overlay.open .menu-panel a:nth-child(4){animation-delay:.23s}
-.menu-overlay.open .menu-panel a:nth-child(5){animation-delay:.29s}
-.menu-overlay.open .menu-panel a:nth-child(6){animation-delay:.35s}
+.menu-overlay.open .menu-panel > a{animation:menuLink .55s var(--ease) both}
+.menu-overlay.open .menu-panel > a:nth-child(1){animation-delay:.05s}
+.menu-overlay.open .menu-panel > a:nth-child(2){animation-delay:.11s}
+.menu-overlay.open .menu-panel > a:nth-child(3){animation-delay:.17s}
+.menu-overlay.open .menu-panel > a:nth-child(5){animation-delay:.29s}
+.menu-overlay.open .menu-panel > a:nth-child(6){animation-delay:.35s}
+.menu-overlay.open .menu-panel > a:nth-child(7){animation-delay:.41s}
+.menu-overlay.open .menu-services a{animation:menuLink .5s var(--ease) both}
+.menu-overlay.open .menu-services a:nth-child(1){animation-delay:.21s}
+.menu-overlay.open .menu-services a:nth-child(2){animation-delay:.25s}
+.menu-overlay.open .menu-services a:nth-child(3){animation-delay:.29s}
+.menu-overlay.open .menu-services a:nth-child(4){animation-delay:.33s}
+.menu-overlay.open .menu-services a:nth-child(5){animation-delay:.37s}
 .reveal{opacity:1;transform:none}
 html.anim .reveal{opacity:0;transform:translateY(38px);filter:blur(6px);
   transition:opacity .95s ease,transform .95s var(--ease),filter .95s ease;transition-delay:var(--d,0s)}
@@ -1042,18 +1048,50 @@ img{height:auto}
    same plum/orchid system as the home page. Home markup is untouched;
    the router swaps .home-part sections for #pageView. */
 #pageChrome[hidden],#pageView[hidden]{display:none}
-.page-topbar{position:sticky;top:0;z-index:50;background:rgba(246,242,246,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.page-topbar-in{height:72px;display:flex;align-items:center;gap:28px}
-.page-logo{font:900 22px/1 "Archivo",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
-.page-logo span{color:var(--brand)}
-.page-nav{display:flex;gap:26px;margin-left:auto}
-.page-nav a{font-weight:600;font-size:15.5px;padding:10px 2px;position:relative;color:var(--ink)}
-.page-nav a::after{content:"";position:absolute;left:2px;right:100%;bottom:4px;height:2px;background:var(--brand);transition:right .3s var(--ease)}
-.page-nav a:hover::after,.page-nav a.active::after{right:2px}
-.page-nav a.active{color:var(--brand-hover)}
-.page-burger{margin-left:auto;width:50px;height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;border-radius:12px}
-.page-nav + .page-burger{margin-left:0}
-@media (max-width:860px){.page-nav{display:none}.page-topbar-in{height:64px}}
+/* Same header as the homepage on every page: the bar itself is
+   transparent and the plum page hero slides up underneath it, so the
+   logo, links and burger sit on the plum exactly like the home hero
+   header. Scrolling brings the same floating Menu pill as home. */
+.page-topbar{position:relative;z-index:50}
+.page-topnav{animation:none}
+.topnav nav a.active::after{right:2px}
+#pageView .page-hero{margin-top:-84px;padding-top:84px}
+@media (max-width:860px){#pageView .page-hero{margin-top:-72px;padding-top:72px}}
+@media (min-width:641px) and (max-height:520px){#pageView .page-hero{margin-top:-64px;padding-top:64px}}
+
+/* Services hover dropdown — all five services, same panel in the
+   homepage header and the page header */
+.nav-drop{position:relative;width:max-content}
+.topnav nav .nav-drop > a{display:inline-flex;align-items:center;gap:7px}
+.nav-drop .chev{transition:transform .3s var(--ease);flex:none}
+.nav-drop:hover .chev,.nav-drop:focus-within .chev{transform:rotate(180deg)}
+.nav-drop-panel{position:absolute;top:100%;left:50%;width:340px;padding-top:16px;z-index:80;
+  opacity:0;visibility:hidden;transform:translate(-50%,10px);
+  transition:opacity .28s ease,transform .35s var(--ease),visibility .28s}
+.nav-drop:hover .nav-drop-panel,.nav-drop:focus-within .nav-drop-panel{
+  opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-drop-card{background:#fff;border:1px solid var(--card-line);border-radius:16px;padding:10px;
+  box-shadow:0 34px 70px -28px rgba(42,15,43,.5)}
+.topnav nav .nav-drop-card a{display:flex;align-items:center;gap:14px;width:auto;padding:13px 14px;
+  border-radius:11px;color:var(--ink);font:700 15.5px "Archivo",system-ui,sans-serif;letter-spacing:-.01em}
+.topnav nav .nav-drop-card a::after{content:none}
+.topnav nav .nav-drop-card a:hover{background:var(--lilac-1);color:var(--brand-hover)}
+.nav-drop-card .d-num{font:800 12px "Archivo",system-ui,sans-serif;color:var(--orchid);letter-spacing:.1em}
+.nav-drop-card .d-arrow{margin-left:auto;color:var(--orchid);flex:none;opacity:0;
+  transform:translate(-4px,4px);transition:.25s var(--ease)}
+.topnav nav .nav-drop-card a:hover .d-arrow{opacity:1;transform:none}
+.topnav nav .nav-drop-card a.d-all{margin-top:6px;background:var(--lilac-2);color:var(--brand-hover)}
+.topnav nav .nav-drop-card a.d-all:hover{background:var(--lilac-3)}
+.topnav nav .nav-drop-card a.d-all .d-arrow{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.nav-drop-panel{transition:none}}
+
+/* the five services inside the burger menu too, so phones (no hover)
+   reach each service in one tap */
+.menu-services{display:flex;flex-wrap:wrap;gap:8px;padding:2px 18px 14px}
+.menu-panel .menu-services a{padding:10px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--lilac-1);color:var(--brand-hover);
+  font:700 13.5px "Manrope",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.menu-panel .menu-services a:hover{background:var(--lilac-3);color:var(--brand-hover)}
 
 .page-hero{position:relative;overflow:hidden;color:#fff;
   background:radial-gradient(52% 46% at 78% 8%,rgba(236,211,238,.22) 0%,rgba(236,211,238,0) 62%),
@@ -1233,6 +1271,13 @@ img{height:auto}
     <a href="#/">Home <small>01</small></a>
     <a href="#/about">About <small>02</small></a>
     <a href="#/services">Services <small>03</small></a>
+    <div class="menu-services">
+      <a href="#/services/digital-marketing">Digital Marketing</a>
+      <a href="#/services/email-marketing">Email Marketing</a>
+      <a href="#/services/wordpress-development">WordPress Development</a>
+      <a href="#/services/web-design">Web Design</a>
+      <a href="#/services/social-media-management">Social Media Management</a>
+    </div>
     <a href="#/work">Selected Work <small>04</small></a>
     <a href="#/projects">Projects <small>05</small></a>
     <a href="#/contact">Contact <small>06</small></a>
@@ -1256,7 +1301,19 @@ img{height:auto}
     <a class="logo" href="#/">TOWSIR<span>.</span></a>
     <nav aria-label="Primary">
       <a href="#/about">About</a>
-      <a href="#/services">Services</a>
+      <div class="nav-drop">
+        <a href="#/services" aria-haspopup="true">Services <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="nav-drop-panel">
+          <div class="nav-drop-card">
+            <a href="#/services/digital-marketing"><span class="d-num">01</span> Digital Marketing <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a href="#/services/email-marketing"><span class="d-num">02</span> Email Marketing <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a href="#/services/wordpress-development"><span class="d-num">03</span> WordPress Development <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a href="#/services/web-design"><span class="d-num">04</span> Web Design <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a href="#/services/social-media-management"><span class="d-num">05</span> Social Media Management <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a class="d-all" href="#/services">All services <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
       <a href="#/contact">Contact</a>
     </nav>
     <button class="burger" id="burgerBtn" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menuOverlay">
@@ -1574,18 +1631,27 @@ img{height:auto}
 <!-- ================= DEDICATED PAGES (router views) ================= -->
 <div id="pageChrome" hidden>
   <div class="page-topbar">
-    <div class="wrap page-topbar-in">
-      <a class="page-logo" href="#/">TOWSIR<span>.</span></a>
-      <nav class="page-nav" aria-label="Pages">
-        <a href="#/" data-nav="home">Home</a>
+    <div class="wrap topnav page-topnav">
+      <a class="logo" href="#/">TOWSIR<span>.</span></a>
+      <nav aria-label="Primary">
         <a href="#/about" data-nav="about">About</a>
-        <a href="#/services" data-nav="services">Services</a>
-        <a href="#/work" data-nav="work">Work</a>
-        <a href="#/projects" data-nav="projects">Projects</a>
+        <div class="nav-drop">
+          <a href="#/services" data-nav="services" aria-haspopup="true">Services <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-drop-panel">
+            <div class="nav-drop-card">
+              <a href="#/services/digital-marketing"><span class="d-num">01</span> Digital Marketing <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+              <a href="#/services/email-marketing"><span class="d-num">02</span> Email Marketing <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+              <a href="#/services/wordpress-development"><span class="d-num">03</span> WordPress Development <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+              <a href="#/services/web-design"><span class="d-num">04</span> Web Design <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+              <a href="#/services/social-media-management"><span class="d-num">05</span> Social Media Management <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+              <a class="d-all" href="#/services">All services <svg class="d-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </div>
         <a href="#/contact" data-nav="contact">Contact</a>
       </nav>
-      <button class="page-burger" id="pageBurger" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menuOverlay">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9h18M3 15h18"/></svg>
+      <button class="burger" id="pageBurger" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menuOverlay">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9h18M3 15h18"/></svg>
       </button>
     </div>
   </div>
@@ -1761,7 +1827,11 @@ img{height:auto}
   var overlay = document.getElementById("menuOverlay");
   var hero = document.querySelector(".hero");
   function onScrollPill(){
-    if(typeof onPage !== "undefined" && onPage){ pill.classList.remove("show"); return; }
+    /* same floating Menu pill on every page, once the header scrolls away */
+    if(typeof onPage !== "undefined" && onPage){
+      pill.classList.toggle("show", window.scrollY > 420);
+      return;
+    }
     pill.classList.toggle("show", window.scrollY > hero.offsetHeight - 140);
   }
   window.addEventListener("scroll", onScrollPill, {passive:true});
@@ -1960,7 +2030,7 @@ img{height:auto}
     new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         avatar.classList.toggle("hide", en.isIntersecting);
-        pill.classList.toggle("hide", en.isIntersecting || (typeof onPage !== "undefined" && onPage));
+        pill.classList.toggle("hide", en.isIntersecting);
       });
     }, {threshold: 0.04}).observe(contactSec);
   }
@@ -2466,12 +2536,12 @@ img{height:auto}
     pageView.hidden = false;
     pageView.innerHTML = page.html;
     document.title = page.title;
-    pill.classList.remove("show");
-    pill.classList.add("hide");
-    pageChrome.querySelectorAll(".page-nav a").forEach(function(a){
+    pill.classList.remove("hide");
+    pageChrome.querySelectorAll(".page-topnav a[data-nav]").forEach(function(a){
       a.classList.toggle("active", a.getAttribute("data-nav") === page.nav);
     });
     window.scrollTo(0, 0);
+    onScrollPill();
     var h1 = pageView.querySelector("h1");
     if(h1) h1.focus({preventScroll:true});
   }
